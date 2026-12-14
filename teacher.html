@@ -63,13 +63,13 @@ th{background:var(--soft);padding:7px 8px;text-align:left;white-space:nowrap}td{
  <p class="muted">순위는 매기지 않아요. 우리 반이 어떤 선택을 했고 무엇이 어려웠는지 함께 보는 화면이에요.</p>
 
  <div class="flow">
-  <div><i>1</i><span>학생이 게임을 끝까지 하면 결과 화면 맨 아래에 <b>결과 코드</b>(LM1-…)가 나와요.</span></div>
+  <div><i>1</i><span>학생이 게임을 끝까지 하면 결과 화면 맨 아래에 <b>결과 코드</b>(본편 LM1-…, 시나리오 LS1-…)가 나와요.</span></div>
   <div><i>2</i><span>학생은 <b>📋 결과 코드 복사</b> → 클래스룸 과제 답·댓글에 붙여 넣기 <span class="small muted">(또는 구글 설문으로 제출)</span></span></div>
   <div><i>3</i><span>선생님은 클래스룸 답(또는 설문 시트)을 <b>통째로 복사</b>해 아래 칸에 붙여 넣고 <b>📊 결과 보기</b></span></div>
  </div>
 
  <div class="noPrint">
-  <textarea id="codes" placeholder="여기에 붙여 넣으세요. 이름·날짜 같은 다른 글자가 섞여도 LM1-로 시작하는 코드만 골라 읽어요."></textarea>
+  <textarea id="codes" placeholder="여기에 붙여 넣으세요. 이름·날짜 같은 다른 글자가 섞여도 LM1-·LS1-로 시작하는 코드만 골라 읽어요."></textarea>
   <div class="btns">
    <button type="button" id="run">📊 결과 보기</button>
    <button type="button" id="clear" class="ghost">지우기</button>
@@ -83,16 +83,19 @@ th{background:var(--soft);padding:7px 8px;text-align:left;white-space:nowrap}td{
  <details class="set">
   <summary>⚙️ 구글 설문으로 받고 싶을 때 (선택)</summary>
   <ol>
-   <li>구글 설문을 새로 만들고 <b>단답형 질문 '결과 코드'</b>를 하나 넣어요. 필요하면 '학번' 질문도 추가해요.</li>
-   <li>설문 편집 화면 오른쪽 위 ⋮ 메뉴 → <b>미리 채워진 링크 가져오기</b>에서 '결과 코드' 칸에 <b>LMCODE</b>라고 적고 <b>링크 가져오기 → 링크 복사</b>를 눌러요.</li>
-   <li>복사한 링크를 아래 칸에 붙여 넣고, <b>게임 파일 선택</b>으로 지금 쓰는 게임 HTML 파일을 고르면 <b>설문 제출 버튼이 들어간 학생용 파일</b>이 저장돼요. 그 파일을 클래스룸에 올려 주세요.</li>
-   <li>응답은 설문의 <b>응답 → 스프레드시트</b>에서 '결과 코드' 열을 통째로 복사해 위 칸에 붙여 넣으면 돼요.</li>
+   <li>구글 설문에 질문 세 개를 넣어요: <b>학번</b>(단답) · <b>게임 결과</b>(장문) · <b>결과 코드</b>(단답). 함께 드린 자동 생성 스크립트(LIFE_MONEY_구글설문_자동생성.gs)를 쓰면 한 번에 만들어져요.</li>
+   <li>설문 편집 화면 ⋮ 메뉴 → <b>미리 채워진 링크 가져오기</b>에서 세 칸에 차례로 <b>LMSID</b> · <b>LMTXT</b> · <b>LMCODE</b>라고 적고 링크를 복사해요. (스크립트를 썼다면 실행 로그의 '학생용 링크')</li>
+   <li>아래에 링크를 붙여 넣고 <b>🔗 학생용 주소 만들기</b>를 누르세요. 만든 주소를 클래스룸에 올리면, 학생 결과 화면에 <b>설문으로 제출</b> 버튼이 생겨요. 본편과 시나리오 모드 모두 돼요.</li>
+   <li>응답 시트의 '결과 코드' 열을 통째로 복사해 위 칸에 붙여 넣으면 우리 반 결과를 모아 볼 수 있어요. 학생이 쓴 결과 글과 돌아보기는 시트의 '게임 결과' 열에서 읽을 수 있어요.</li>
   </ol>
-  <label>미리 채워진 링크<input type="text" id="form" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&amp;entry.123=LMCODE"></label>
+  <label>미리 채워진 링크<input type="text" id="form" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&amp;entry.1=LMSID&amp;entry.2=LMTXT&amp;entry.3=LMCODE"></label>
+  <label>게임 주소<input type="text" id="base" placeholder="https://kh31isle-prog.github.io/financial-life-simulator/"></label>
   <div class="btns">
-   <label class="fileBtn">📂 게임 파일 선택 → 학생용 파일 만들기<input type="file" id="gameFile" accept=".html,text/html"></label>
+   <button type="button" id="mkUrl">🔗 학생용 주소 만들기</button>
+   <label class="fileBtn ghostFile">📂 또는 게임 파일로 학생용 파일 만들기<input type="file" id="gameFile" accept=".html,text/html"></label>
    <span id="formMsg" class="muted"></span>
   </div>
+  <div id="urlOut"></div>
  </details>
  <p class="muted" style="margin-top:28px;text-align:center;font-size:12px">© 2026 이석현(신성고 사회과 교사) · 코드·그림 제작에 생성형 AI 활용 · 교육용 무료, 상업적 이용 금지</p>
 </div>
@@ -123,6 +126,55 @@ const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))};
 function parse(text){let out=[],seen=new Set();(String(text).match(/LM1-[A-Za-z0-9_-]{10,}/g)||[]).forEach(c=>{if(seen.has(c))return;seen.add(c);try{let d=JSON.parse(unb64u(c.slice(4)));if(d&&d.v===1)out.push(d)}catch(e){}});return out}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ===== v9.9_72 시나리오 모드: 결정 기록 · 돌아보기 · 결과 코드(LS1) (v9.9_78: 이유 창 대신 결과 화면에서 가장 큰 결정 고르기) =====
+// 이 줄부터 아래 GAME 표시 앞까지는 교사용 페이지(teacher/index.html)에도 그대로 들어가요. 게임 함수에 기대지 않게 쓸 것.
+const SCN_REASONS=['뉴스나 전문가 말을 믿어서','주변 사람들이 다 그렇게 해서','더 벌 기회라고 생각해서','더 잃을까 봐 겁나서','빚과 이자가 걱정돼서','미리 정해 둔 내 원칙대로','잘 몰라서 그냥'];
+const SCN_REASON_ICON=['📰','👥','💰','😨','💳','📋','🤷'],SCN_REASON_SHORT=['뉴스·전문가','주변 사람들','기회','겁','빚 걱정','내 원칙','잘 몰라서'];
+// k: buy(모두가 살 때) · crisis(위기) · sell(모두가 팔 때) / a: 결과를 볼 자산 / d: 선택지별 방향(1 사거나 버팀, -1 팔거나 안 삼, 0 중간) / o: 선택지 이름
+const SCN_WHY={
+ 'jpn:ntt':{at:'1987년 1월',t:'니혼텔 공모주 청약',k:'buy',a:'ntt',o:['청약했다','청약하지 않았다'],d:[1,-1],q:'주식을 처음 사 보는 주부와 직장인까지 청약 줄을 섰고, 예금 금리는 사상 최저였어요. 사람들은 왜 예금 대신 주식으로 몰렸을까요?'},
+ 'jpn:ntt2h':{at:'1987년 4월',t:'니혼텔 사상 최고가 (가진 주식)',k:'buy',a:'ntt',o:['모두 팔았다','절반만 팔았다','더 오를 거라며 들고 갔다'],d:[-1,-1,1],q:'상장 두 달 만에 값이 2.7배가 됐어요. 많은 사람이 이때 팔지 않고 더 기다린 까닭은 무엇일까요?'},
+ 'jpn:ntt2b':{at:'1987년 4월',t:'니혼텔 사상 최고가 (지금이라도?)',k:'buy',a:'ntt',o:['지금이라도 샀다','조금만 샀다','사지 않았다'],d:[1,1,-1],q:'청약에 떨어진 사람들이 "지금이라도" 하며 몰렸어요. 이미 크게 오른 주식을 사람들은 왜 더 사려고 했을까요?'},
+ 'jpn:house':{at:'1988년 1월',t:'대출로 도쿄 맨션 사기',k:'buy',a:'house',o:['지금 샀다','2년쯤 뒤에 사기로 했다','월세로 살기로 했다'],d:[1,-1,-1],q:'"지금 안 사면 평생 못 산다"는 말이 돌았고, 은행은 집값의 90%까지 빌려줬어요. 큰 빚을 지고도 집을 사려는 사람이 왜 많았을까요?'},
+ 'jpn:golf':{at:'1989년 12월',t:'골프 회원권 권유',k:'buy',a:'golf',o:['예금의 30%로 샀다','사지 않았다'],d:[1,-1],q:'"땅은 한정돼 있으니 절대 안 떨어진다"는 말을 많은 사람이 믿었어요. 값이 계속 오를 거라는 믿음은 어디서 왔을까요?'},
+ 'jpn:trust':{at:'1989년 12월',t:'"닛케이 5만 간다"',k:'buy',a:'idx',o:['예금의 80%를 닛케이 펀드로 옮겼다','예금의 절반만 옮겼다','예금을 그대로 뒀다'],d:[1,1,-1],q:'은행원까지 "내년엔 5만"이라고 했고, 같은 해 일본은행은 금리를 세 차례 올렸어요. 사람들은 왜 금리 소식보다 \'5만\' 전망을 더 믿었을까요?'},
+ 'jpn:3-1':{at:'1990년 4월',t:'첫 폭락',k:'crisis',a:'idx',q:'주가가 석 달 새 25% 넘게 떨어졌는데 증권사들은 "일시적 조정"이라고 했어요. 많은 사람이 왜 팔지 않고 기다렸을까요?'},
+ 'jpn:5-1':{at:'1997년 11월',t:'증권사 폐업',k:'crisis',a:'idx',q:'100년 된 증권사가 문을 닫자 주식을 서둘러 팔려는 사람이 몰렸어요. 당국이 "돌려받을 수 있다"고 했는데도 왜 공포가 퍼졌을까요?'},
+ 'jpn:5-2':{at:'1998년 7월',t:'불황 속 주식·펀드',k:'crisis',a:'idx',q:'평생 고용을 약속하던 회사들이 희망퇴직을 받기 시작했어요. 이 일은 사람들의 소비와 저축을 어떻게 바꿨을까요?'},
+ 'jpn:it':{at:'1999년 7월',t:'IT 주식 열풍',k:'buy',a:'haya',o:['예금의 30%로 하야부사 소프트를 샀다','사지 않았다'],d:[1,-1],q:'제로금리 속에 IT 주식만 몇 배로 뛰었어요. 10년 전 버블을 겪은 사람들이 왜 다시 몰렸을까요?'},
+ 'imf:3-1':{at:'1997년 11월',t:'IMF 구제금융 신청',k:'crisis',a:'idx',q:'사흘 전까지 정부는 "기초체력은 튼튼하다"고 했어요. 많은 사람이 위기를 미리 알아채지 못한 까닭은 무엇일까요?'},
+ 'imf:3-2':{at:'1997년 12월',t:'환율 폭등 · 종금사 영업정지',k:'crisis',a:'idx',q:'은행 창구마다 예금을 찾으려는 사람이 몰리고 주식은 헐값에 팔렸어요. 사람들은 왜 한꺼번에 같은 쪽으로 움직였을까요?'},
+ 'imf:4-2':{at:'1998년 7월',t:'실업 150만 · 은행 퇴출',k:'crisis',a:'idx',q:'실업자가 150만 명에 이르고 은행 다섯 곳이 문을 닫았어요. 이런 때 사람들은 왜 돈을 쓰지 않고 움켜쥐었을까요?'},
+ 'imf:house':{at:'1999년 9월',t:'급매 아파트',k:'sell',a:'house',o:['대출을 보태 샀다','사지 않았다'],d:[1,-1],q:'집값이 크게 떨어져 급매가 쏟아졌지만 사려는 사람은 드물었어요. 값이 쌀 때 오히려 사기 어려운 까닭은 무엇일까요?'},
+ 'imf:venture':{at:'1999년 9월',t:'벤처 주식 열풍',k:'buy',a:'haneul',o:['예금의 50%로 하늘소리닷컴을 샀다','예금의 20%만 샀다','사지 않았다'],d:[1,1,-1],q:'이름에 \'닷컴\'만 붙어도 주가가 뛰었어요. 매출도 없는 회사에 왜 그렇게 많은 돈이 몰렸을까요?'},
+ 'imf:need':{at:'2002년 1월',t:'갑자기 필요해진 목돈',k:'crisis',a:'card',o:['모아 둔 돈으로 마련했다','카드 현금서비스로 마련했다','다른 방법을 찾았다'],d:[-1,1,-1],q:'급하게 돈이 필요해진 사람들은 은행 대신 왜 카드 현금서비스를 찾았을까요? 카드사는 왜 그렇게 쉽게 돈을 내줬을까요?'},
+ 'imf:card':{at:'2002년 1월',t:'길거리 신용카드',k:'buy',a:'card',o:['카드 3장을 만들고 현금서비스를 썼다','카드를 1장만 만들었다','만들지 않았다'],d:[1,0,-1],q:'소득 확인 없이 카드를 만들어 줬고, 발급된 카드가 1억 장을 넘었어요. 카드사와 사람들은 각각 왜 그렇게 했을까요?'},
+ 'imf:card2':{at:'2003년 3월',t:'카드 대란 (카드 빚)',k:'crisis',a:'card',o:['모아 둔 돈으로 전부 갚았다','다른 카드로 돌려막았다'],d:[-1,1],q:'1년 만에 신용불량자가 빠르게 늘었어요. 이 일에는 누구의 책임이 컸다고 생각하나요? 근거를 들어 써 보세요.'},
+ 'imf:6-2':{at:'2003년 3월',t:'카드 대란 속 주식·펀드',k:'crisis',a:'idx',q:'1년 만에 신용불량자가 빠르게 늘었어요. 이 일에는 누구의 책임이 컸다고 생각하나요? 근거를 들어 써 보세요.'}};
+const SCN_URG_OPT={s:'주식을 모두 팔았다',h:'버텼다',b:'펀드를 더 샀다',k:'예금을 지켰다',p:'예금으로 펀드를 샀다',x:'거래소에서 직접 골랐다'},SCN_URG_DIR={s:-1,h:1,b:1,k:-1,p:1,x:0};
+// 거래소 거래를 '가장 큰 결정'으로 고른 학생에게 묻는 시대 질문
+const SCN_ERAQ={jpn:'버블 때 일본 사람들은 왜 주식과 땅값이 계속 오를 거라고 믿었을까요? 게임에서 본 뉴스나 동료의 말을 근거로 써 보세요.',imf:'외환위기와 그 뒤 벤처 열풍 때 사람들은 왜 한꺼번에 같은 쪽으로 몰렸을까요? 게임에서 본 뉴스나 동료의 말을 근거로 써 보세요.'};
+// 거래 습관 꼬리표: t=[직접 거래 횟수, 따라 사기 횟수, 겁나서 팔기 횟수, 오래 들고 감(0/1)]
+const SCN_TRTAG={c:['🏃','따라 사기','1년 사이 30% 넘게 오른 뒤에 샀어요'],p:['😨','겁나서 팔기','1년 사이 20% 넘게 떨어진 뒤에 팔았어요'],l:['🪑','오래 들고 가기','산 주식을 5년 넘게 팔지 않았어요'],m:['🔁','잦은 거래','직접 거래를 12번 넘게 했어요']};
+function scnPkLabel(c,pk){if(!pk)return '';if(pk.startsWith('t:')){let [,id,sd,y]=pk.split(':');return `거래소에서 직접 ${sd==='b'?'산':'판'} 주식 (${y}년)`}let w=SCN_WHY[c+':'+pk.slice(2)];return w?`${w.at} · ${w.t}`:''}
+const SCN_NAME={imf:'🇰🇷 IMF 외환위기 (1994~2005)',jpn:'🇯🇵 일본 버블 (1985~2000)'};
+function scnWhyDef(key){let w=SCN_WHY[key];if(!w)return null;if(w.same){let b=SCN_WHY[w.same];return Object.assign({},b,{urg:true},w.t?{t:w.t}:{},{same:undefined})}return w}
+function scnWhyOptLabel(key,o){let w=scnWhyDef(key);if(!w)return '';if(typeof o==='string')return SCN_URG_OPT[o]||o;return (w.o||[])[o]||''}
+function scnCodeParse(text){let out=[],seen=new Set();(String(text).match(/LS1-[A-Za-z0-9_-]{10,}/g)||[]).forEach(c=>{if(seen.has(c))return;seen.add(c);try{let s=c.slice(4).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';let d=JSON.parse(decodeURIComponent(escape(atob(s))));if(d&&d.v===1&&SCN_NAME[d.c])out.push(d)}catch(e){}});return out}
+// 교사 화면: 우리 반이 무엇을 골랐고, 무엇을 가장 큰 결정으로 꼽았는지. bar(label,n,tot,cls,extra)와 섹션 class는 각 페이지 것을 받아 써요.
+function scnDash(L,bar,sec){let html='';['jpn','imf'].forEach(c=>{let l=L.filter(d=>d.c===c);if(!l.length)return;let N=l.length,beat=l.filter(d=>d.n>d.dp).length;
+ let keys=[];l.forEach(d=>(d.w||[]).forEach(w=>{let k=c+':'+w[0],b=SCN_WHY[k]&&SCN_WHY[k].same?SCN_WHY[k].same:k;if(SCN_WHY[b]&&!keys.includes(b))keys.push(b)}));
+ let order=Object.keys(SCN_WHY).filter(k=>k.startsWith(c+':')&&!SCN_WHY[k].same);keys.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+ html+=`<section class='${sec}'><h2>${SCN_NAME[c]} · ${N}명<\/h2>${bar('예금만 한 사람보다 순자산이 많아요',beat,N,'kup')}${bar('예금만 한 사람보다 적어요',N-beat,N,'kdn')}<p class='muted small'>같은 월급·지출로, 투자 방법만 달랐다면? (비상자금·예금·주식 기준)<\/p><\/section>`;
+ let pks={};l.forEach(d=>{let lb=scnPkLabel(c,d.pk);if(lb)pks[lb]=(pks[lb]||0)+1});let np=Object.values(pks).reduce((a,b)=>a+b,0);
+ if(np)html+=`<section class='${sec}'><h2>⭐ 학생들이 꼽은 '가장 큰 결정'<\/h2>${Object.entries(pks).sort((a,b)=>b[1]-a[1]).map(([lb,n])=>bar(lb,n,np,'tr')).join('')}<p class='muted small'>결과 화면에서 학생이 직접 고른 결정이에요. 그 이유는 제출된 설문 글에서 볼 수 있어요.<\/p><\/section>`;
+ let T=l.filter(d=>Array.isArray(d.t));if(T.length){let tr=T.filter(d=>d.t[0]>0);html+=`<section class='${sec}'><h2>💹 거래소에서 직접 사고판 습관<\/h2>${bar('직접 거래를 한 번도 안 했어요',T.length-tr.length,T.length,'flat')}${bar(SCN_TRTAG.c[0]+' 따라 사기를 한 적 있어요',T.filter(d=>d.t[1]>0).length,T.length,'kup')}${bar(SCN_TRTAG.p[0]+' 겁나서 팔기를 한 적 있어요',T.filter(d=>d.t[2]>0).length,T.length,'kdn')}${bar(SCN_TRTAG.l[0]+' 오래 들고 간 주식이 있어요',T.filter(d=>d.t[3]).length,T.length,'life')}${bar(SCN_TRTAG.m[0]+' 12번 넘게 거래했어요',T.filter(d=>d.t[0]>12).length,T.length,'tr')}<p class='muted small'>${SCN_TRTAG.c[0]} ${SCN_TRTAG.c[2]} · ${SCN_TRTAG.p[0]} ${SCN_TRTAG.p[2]}<\/p><\/section>`}
+ keys.forEach(k=>{let w=SCN_WHY[k],rows=[];l.forEach(d=>(d.w||[]).forEach(x=>{let kk=c+':'+x[0],bb=SCN_WHY[kk]&&SCN_WHY[kk].same?SCN_WHY[kk].same:kk;if(bb===k)rows.push(x)}));if(!rows.length)return;
+  let oc={};rows.forEach(x=>{let lb=scnWhyOptLabel(c+':'+x[0],x[1]);oc[lb]=(oc[lb]||0)+1});
+  let rc=SCN_REASONS.map((_,i)=>rows.filter(x=>(x[2]>>i)&1).length),hasR=rc.some(Boolean),big=l.filter(d=>d.pk==='w:'+k.split(':')[1]).length;
+  html+=`<section class='${sec}'><h2>${w.k==='buy'?'🛒':w.k==='sell'?'🔄':'⚠️'} ${w.at} · ${w.t}<\/h2><div class='two'><div><h3>무엇을 골랐나<\/h3>${Object.entries(oc).sort((a,b)=>b[1]-a[1]).map(([lb,n])=>bar(lb,n,rows.length,'life')).join('')}${big?`<p class='muted small'>⭐ ${big}명이 이 결정을 '가장 큰 결정'으로 꼽았어요.<\/p>`:''}<\/div>${hasR?`<div><h3>왜 그랬나 <small class='muted'>(예전 버전 코드)<\/small><\/h3>${SCN_REASONS.map((r,i)=>[i,rc[i]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([i,n])=>bar(SCN_REASON_ICON[i]+' '+SCN_REASON_SHORT[i],n,rows.length,'tr')).join('')}<\/div>`:''}<\/div><p class='dQ q'>💬 ${w.q}<\/p><\/section>`})});
+ return html}
+
 function bar(label,n,tot,cls='',extra=''){let p=tot?Math.round(n/tot*100):0;return `<div class="bar ${cls}"><span>${label}</span><span class="track"><i style="width:${p}%"></i></span><b>${n}명</b><small>${p}%${extra}</small></div>`}
 const fmt=x=>x>=10?`${(x/10).toFixed(1)}억`:`${x*1000}만원`;
 const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:0};
@@ -153,23 +205,32 @@ function csv(L){let rows=[['학번','직업','성향','단기목표','단기달�
 let dlNs=null;try{if(window.claude&&claude.use)claude.use('downloads').then(n=>{dlNs=n},()=>{})}catch(e){}
 async function save(blob,name){if(dlNs){try{await dlNs.save({filename:name,data:blob});return true}catch(e){if(e&&e.code==='declined')return false}}
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true}
-function run(isDemo){let txt=$('codes').value,L=parse(txt);if(!isDemo)store.set('lm_codes',txt);
- $('count').textContent=L.length?`읽은 코드 ${L.length}개${isDemo?' · 예시 데이터예요 (지우기를 누르면 사라져요)':''}`:'';
- $('print').hidden=!L.length;
- $('out').innerHTML=L.length?dash(L):(txt.trim()?`<p class="bad">읽을 수 있는 결과 코드가 없어요. LM1-로 시작하는 코드가 들어 있는지 확인해 주세요.</p>`:`<p class="bad">먼저 위 칸에 결과 코드를 붙여 넣어 주세요. 처음이라면 🧪 예시 반으로 미리 볼 수 있어요.</p>`);
+function run(isDemo){let txt=$('codes').value,L=parse(txt),SL=scnCodeParse(txt);if(!isDemo)store.set('lm_codes',txt);
+ $('count').textContent=L.length+SL.length?`읽은 코드 ${L.length+SL.length}개${SL.length?` (시나리오 ${SL.length}개)`:''}${isDemo?' · 예시 데이터예요 (지우기를 누르면 사라져요)':''}`:'';
+ $('print').hidden=!(L.length+SL.length);
+ $('out').innerHTML=L.length+SL.length?(L.length?dash(L):'')+(SL.length?`<div class="dash"><h2 style="margin-top:28px">🕰️ 시나리오 모드 · 우리 반은 왜 그렇게 했을까</h2>${scnDash(SL,bar,'sec')}</div>`:''):(txt.trim()?`<p class="bad">읽을 수 있는 결과 코드가 없어요. LM1-(본편)이나 LS1-(시나리오)로 시작하는 코드가 들어 있는지 확인해 주세요.</p>`:`<p class="bad">먼저 위 칸에 결과 코드를 붙여 넣어 주세요. 처음이라면 🧪 예시 반으로 미리 볼 수 있어요.</p>`);
  if($('csv'))$('csv').onclick=()=>csv(L)}
 function demo(){let r=n=>Math.floor(Math.random()*n),pick=a=>a[r(a.length)],out=[];const SG=['ef','fin','nodebt','invest'],LG=['home','net','lowdebt'],TG=['retire','nodebt60','pension3','livecost','home60','kidfund'];
  for(let i=0;i<25;i++){let t=r(3),j=r(6),tr=t===2?3+r(15):t===1?r(6):r(2),sb=60+r(80),sm=tr?sb+r(90)-45:0,n=8+r(50)+j*3,m=r(10)<7?(r(2)?2:1):0;
   out.push('LM1-'+b64u(JSON.stringify({v:1,j,t,g:[[pick(SG),r(3),r(10)<6?1:0],[pick(LG),r(3),r(10)<4?1:0],[pick(TG),r(3),r(10)<5?1:0]],r:pick(['A','B','B','C','C','D']),dp:r(3),n,nn:Math.round(n*1.6),h:pick(['r','v','v','a','a','s']),m,k:m?r(3):0,p:r(4)?'':pick(['d','c']),c:pick(['','','mini','compact','suv']),sm,sb,tr,rp:r(3),rl:r(5)?0:1,si:200+r(800),hb:tr<=3?0:pick([1,2,3,3,4]),s:String(10101+i)})))}
+ ['jpn','imf'].forEach(c=>{for(let i=0;i<(c==='jpn'?14:12);i++){let w=[];Object.keys(SCN_WHY).filter(k=>k.startsWith(c+':')).forEach(k=>{let d=SCN_WHY[k],id=k.split(':')[1],o=d.o?r(d.o.length):pick(['s','h','h','b','k']);if(r(6))w.push([id,o,0])});let dp=1500+r(400),tn=r(3)?r(16):0,pk=r(5)?'w:'+pick(w.map(x=>x[0])):'t:x:'+pick(['b','s'])+':'+(c==='jpn'?1989:1999);out.push('LS1-'+b64u(JSON.stringify({v:1,c,n:dp+r(900)-500,dp,ix:900+r(500),h:1200+r(400),w,pk,t:[tn,tn?r(3):0,tn?r(2):0,tn?r(2):0],s:String(20101+i)})))}});
  return out}
 $('run').onclick=()=>run(false);
 $('clear').onclick=()=>{$('codes').value='';$('out').innerHTML='';$('count').textContent='';$('print').hidden=true;store.del('lm_codes')};
 $('demo').onclick=()=>{$('codes').value=demo().join('\n');run(true);$('out').scrollIntoView({behavior:'smooth',block:'start'})};
 $('print').onclick=()=>window.print();
 $('form').value=store.get('lm_form');
+$('base').value=store.get('lm_base')||(/^https?:/.test(location.protocol)?location.href.split('#')[0].split('?')[0].replace(/teacher(\.html|\/index\.html|\/)?$/,''):'');
+$('mkUrl').onclick=()=>{let u=$('form').value.trim(),b=$('base').value.trim(),m=$('formMsg');
+ if(!/^https:\/\/docs\.google\.com\/forms\//.test(u)){m.innerHTML='<span class="bad">먼저 구글 설문 링크(https://docs.google.com/forms/…)를 붙여 넣어 주세요.</span>';return}
+ if(!/LMCODE|LMTXT/.test(u)){m.innerHTML='<span class="bad">링크 안에 LMCODE(또는 LMTXT)가 없어요. 미리 채운 칸에 그대로 적었는지 확인해 주세요.</span>';return}
+ if(!/^https?:\/\//.test(b)){m.innerHTML='<span class="bad">게임 주소(https://…)를 넣어 주세요.</span>';return}
+ store.set('lm_form',u);store.set('lm_base',b);let url=b+'?form='+encodeURIComponent(u);
+ $('urlOut').innerHTML=`<p class="small" style="word-break:break-all;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 10px">${esc(url)}</p><button type="button" id="cpUrl">📋 주소 복사</button>`;m.innerHTML='<span class="okMsg">✅ 학생용 주소를 만들었어요. 복사해서 클래스룸에 올려 주세요.</span>';
+ $('cpUrl').onclick=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>{m.innerHTML='<span class="okMsg">✅ 복사했어요.</span>'},()=>{m.textContent='주소를 직접 선택해 복사해 주세요.'})}};
 $('gameFile').onchange=e=>{let f=e.target.files[0],m=$('formMsg'),u=$('form').value.trim();e.target.value='';if(!f)return;
  if(!/^https:\/\/docs\.google\.com\/forms\//.test(u)){m.innerHTML='<span class="bad">먼저 구글 설문 링크(https://docs.google.com/forms/…)를 붙여 넣어 주세요.</span>';return}
- if(!u.includes('LMCODE')){m.innerHTML='<span class="bad">링크 안에 LMCODE가 없어요. 미리 채운 칸에 LMCODE라고 적었는지 확인해 주세요.</span>';return}
+ if(!/LMCODE|LMTXT/.test(u)){m.innerHTML='<span class="bad">링크 안에 LMCODE(또는 LMTXT)가 없어요. 미리 채운 칸에 그대로 적었는지 확인해 주세요.</span>';return}
  store.set('lm_form',u);let rd=new FileReader();rd.onload=()=>{let html=String(rd.result),re=/\/\*LMFORM\*\/[\s\S]*?\/\*END\*\//;
   if(!re.test(html)){m.innerHTML='<span class="bad">이 파일에는 설문 연결 자리가 없어요. LIFE &amp; MONEY v9.9 이후 게임 파일을 골라 주세요.</span>';return}
   html=html.replace(re,'/*LMFORM*/'+JSON.stringify(u).replace(/</g,'\\u003c')+'/*END*/');
